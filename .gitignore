@@ -1,0 +1,4 @@
+# The picture is never committed -- it is downloaded on each run.
+*.jpg
+*.jpeg
+*.png
