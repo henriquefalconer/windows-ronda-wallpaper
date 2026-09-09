@@ -6,6 +6,11 @@ Sets the **Ronda, Spain** picture from [windows10spotlight.com](https://windows1
 
 The picture is downloaded on every run (never committed — see `.gitignore`). It is scaled to **fill** the screen, then cropped so that a fixed **10 px margin from the picture's right edge** is removed and that exact point is pinned to the screen's right edge — for any resolution / aspect ratio.
 
+Both `ronda-source.jpg` and `ronda-wallpaper.jpg` are saved in
+`%LOCALAPPDATA%\windows-ronda-wallpaper`, regardless of where the script is run.
+Deleting the repository does not delete these images. This is persistent application
+storage, not a cache, but it is not protected against profile deletion or Windows resets.
+
 ## Run
 
 ```powershell

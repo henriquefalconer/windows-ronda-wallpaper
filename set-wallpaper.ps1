@@ -21,11 +21,9 @@ $Referer = 'https://windows10spotlight.com/images/1889'
 # (No other option -- this is the exact margin that was chosen.)
 $RightMarginPx = 10.0
 
-# --- where to store the images (stable folder; created if missing) ----------
-# Works when run locally (-File) or straight from the web (irm | iex).
-$dir = if ($PSScriptRoot)      { $PSScriptRoot }
-       elseif ($env:RONDA_DIR) { $env:RONDA_DIR }
-       else                    { Join-Path $env:LOCALAPPDATA 'ronda-wallpaper' }
+# --- persistent application-owned storage, independent of the script folder -
+# Use the same location for local (-File) and web (irm | iex) execution.
+$dir = Join-Path $env:LOCALAPPDATA 'windows-ronda-wallpaper'
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
 $src = Join-Path $dir 'ronda-source.jpg'
 $out = Join-Path $dir 'ronda-wallpaper.jpg'
